@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Gift for You</title>
+<style>
+:root{
+  --beige:#e9dfcf;
+  --beige-light:#f5efe5;
+  --blue:#a9cbe0;
+  --blue-deep:#6f9fbd;
+  --blue-pale:#dcebf3;
+  --red:#b95f5b;
+  --ink:#435766;
+  --muted:#78858a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(circle at 12% 16%,#fff9 0 2px,transparent 3px),
+    radial-gradient(circle at 86% 78%,#fff8 0 2px,transparent 3px),
+    linear-gradient(145deg,var(--beige-light),var(--beige));
+  color:var(--ink);
+}
+main{
+  position:relative;width:min(100%,440px);text-align:center;overflow:hidden;
+  background:rgba(255,253,248,.88);border:1px solid #d8cbb8;
+  border-radius:25px;padding:34px 25px 27px;
+  box-shadow:0 18px 48px #6f66551c;
+}
+main:before,main:after{
+  content:"";position:absolute;width:90px;height:90px;border:1px solid #b6d1df88;
+  border-radius:50%;pointer-events:none
+}
+main:before{top:-53px;left:-42px}
+main:after{bottom:-56px;right:-40px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--blue-deep)}
+h1{font-size:clamp(28px,7vw,35px);font-weight:500;letter-spacing:.2px;margin:12px 0 9px;color:#526f83}
+.subtitle{font:14px/1.8 Arial,sans-serif;letter-spacing:.3px;color:#8a8175;margin:0}
+.decor{margin:18px 0 0;color:var(--red);font-size:15px;letter-spacing:10px}
+.gift{
+  border:0;background:transparent;cursor:pointer;display:block;margin:12px auto 5px;
+  padding:12px 18px 0; -webkit-tap-highlight-color:transparent
+}
+.box{
+  position:relative;width:156px;height:112px;margin:35px auto 8px;
+  background:linear-gradient(135deg,#b9d8e8,#91b9d1);
+  border-radius:5px;box-shadow:0 12px 20px #688da32b;
+  transition:transform .35s;
+}
+.box:before{content:"";position:absolute;left:65px;top:0;width:26px;height:100%;background:#f0e5d4}
+.lid{
+  position:absolute;left:-10px;top:-23px;width:176px;height:31px;border-radius:5px;
+  background:linear-gradient(135deg,#c8e0ec,#a6c9dd);
+  transition:transform .5s,top .5s;z-index:2;box-shadow:0 3px 5px #54788a20
+}
+.lid:before{content:"";position:absolute;left:75px;top:0;width:26px;height:100%;background:#f0e5d4}
+.bow{
+  position:absolute;left:59px;top:-49px;width:38px;height:25px;
+  border:6px solid var(--red);border-radius:50% 50% 10% 50%;transform:rotate(15deg);z-index:3
+}
+.bow:after{
+  content:"";position:absolute;left:15px;top:-7px;width:38px;height:25px;
+  border:6px solid var(--red);border-radius:50% 50% 50% 10%;transform:rotate(55deg)
+}
+.gift.open .lid{top:-56px;transform:rotate(-13deg)}
+.gift.open .box{transform:translateY(3px)}
+.gift:focus-visible{outline:2px solid var(--blue-deep);outline-offset:7px;border-radius:12px}
+.hint{font:12px Arial,sans-serif;letter-spacing:1px;color:#8b9699;margin:8px 0 0}
+.message{
+  display:none;margin:25px 0 0;padding:20px 17px 17px;
+  border:1px solid #d6e4e8;border-radius:15px;background:#f7f5ef
+}
+.message.show{display:block}
+.message h2{font-size:21px;font-weight:500;color:#607f92;margin:0 0 13px}
+textarea{
+  display:block;width:100%;min-height:125px;padding:13px 14px;
+  border:1px solid #d9d1c4;border-radius:10px;background:#fffdf9;
+  font:15px/1.8 Arial,sans-serif;color:#435766;resize:vertical;outline:none
+}
+textarea:focus{border-color:#8fb7ce;box-shadow:0 0 0 3px #a9cbe033}
+textarea::placeholder{color:#aaa49a}
+.footer{margin:22px 0 0;font:10px Arial,sans-serif;letter-spacing:2px;color:#a59a8a}
+.tiny-heart{color:var(--red)}
+@media(max-width:360px){main{padding:28px 17px}.box{transform:scale(.92)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">A LITTLE SURPRISE</div>
+  <h1>A Gift for You</h1>
+  <p class="subtitle">A Surprise for You, Noni!</p>
+  <div class="decor" aria-hidden="true">✦ &nbsp; • &nbsp; ✦</div>
+  <button class="gift" id="gift" aria-label="Open the gift">
+    <div class="box"><div class="lid"></div><div class="bow"></div></div>
+  </button>
+  <div class="hint" id="hint">TAP TO OPEN</div>
+  <section class="message" id="message">
+    <h2>Open My Heart</h2>
+    <textarea placeholder="Write your message here..."></textarea>
+  </section>
+  <div class="footer">MADE WITH A <span class="tiny-heart">♥</span> JUST FOR YOU</div>
+</main>
+<script>
+const gift=document.getElementById('gift');
+const message=document.getElementById('message');
+const hint=document.getElementById('hint');
+gift.addEventListener('click',()=>{
+  const opened=gift.classList.toggle('open');
+  message.classList.toggle('show',opened);
+  hint.textContent=opened?'A LITTLE MESSAGE FOR YOU':'TAP TO OPEN';
+});
+</script>
+</body>
+</html>
