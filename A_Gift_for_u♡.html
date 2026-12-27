@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Gift for You</title>
+<style>
+body {
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:#eee4d5;
+  font-family:Georgia,serif;
+  color:#526f83;
+  padding:20px;
+}
+main {
+  background:#fffaf3;
+  border:1px solid #d8cbb8;
+  border-radius:24px;
+  padding:30px 20px;
+  text-align:center;
+  width:min(100%,400px);
+  box-sizing:border-box;
+}
+h1 {font-weight:normal;font-size:34px}
+.subtitle {color:#8a8175;font-family:Arial}
+.gift {
+  position:relative;
+  width:150px;
+  height:110px;
+  margin:65px auto 25px;
+  background:#a9cbe0;
+  border:0;
+  cursor:pointer;
+}
+.gift:before {
+  content:"";
+  position:absolute;
+  left:62px;top:0;
+  width:26px;height:100%;
+  background:#eee4d5;
+}
+.lid {
+  position:absolute;
+  width:170px;height:28px;
+  left:-10px;top:-20px;
+  background:#c3dcea;
+  transition:.5s;
+}
+.lid:before {
+  content:"";
+  position:absolute;
+  left:72px;width:26px;height:100%;
+  background:#eee4d5;
+}
+.bow {
+  position:absolute;
+  top:-45px;left:58px;
+  color:#b95f5b;
+  font-size:38px;
+}
+.open .lid {top:-55px;transform:rotate(-12deg)}
+.hint {font:12px Arial;letter-spacing:2px;color:#87949b}
+.message {
+  display:none;
+  margin-top:25px;
+  padding:18px;
+  background:#f3eee5;
+  border:1px solid #d6e4e8;
+  border-radius:14px;
+  text-align:left;
+  line-height:1.8;
+  color:#53616a;
+  white-space:pre-line;
+}
+.message h2 {
+  text-align:center;
+  font-weight:normal;
+  color:#607f92;
+}
+.show {display:block}
+.footer {
+  margin-top:25px;
+  color:#b95f5b;
+  font:11px Arial;
+  letter-spacing:2px;
+}
+</style>
+</head>
+<body>
+<main>
+  <p style="letter-spacing:4px;font:11px Arial">A LITTLE SURPRISE</p>
+  <h1>A Gift for You</h1>
+  <p class="subtitle">A Surprise for You, Noni!</p>
+  <p style="color:#b95f5b">✦ &nbsp; • &nbsp; ✦</p>
+
+  <button class="gift" id="gift" onclick="openGift()">
+    <span class="lid"></span>
+    <span class="bow">♡</span>
+  </button>
+
+  <p class="hint" id="hint">TAP TO OPEN</p>
+
+  <section class="message" id="message">
+    <h2>Open My Heart</h2>
+Happy Birthday Nonii!
+
+I hope your day is as lovely as can be to me this day is incredibly special because it's the day someone so dear to me was born
+
+I'm so happy to have you in my life I want to stay here always and forever by my Moradi's side holding his hand through it all
+
+I love youu mwaahh💘🫂
+  </section>
+
+  <div class="footer">MADE WITH A ♥ JUST FOR YOU</div>
+</main>
+
+<script>
+function openGift() {
+  document.getElementById("gift").classList.toggle("open");
+  document.getElementById("message").classList.toggle("show");
+  document.getElementById("hint").textContent =
+    document.getElementById("message").classList.contains("show")
+    ? "A LITTLE MESSAGE FOR YOU"
+    : "TAP TO OPEN";
+}
+</script>
+</body>
+</html>
